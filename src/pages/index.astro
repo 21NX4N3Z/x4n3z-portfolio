@@ -1,0 +1,152 @@
+---
+const projects = [
+  {
+    id: "eco-forge",
+    name: "EcoForge",
+    tag: "AI / SaaS",
+    year: "2026",
+    desc: "AI-powered carbon engineering platform for Thai SMEs. CBAM obligation calculator, multi-currency cost engine, SDG-aligned reporting.",
+    stack: ["TypeScript", "React", "Vercel"],
+    link: "https://eco-forge.vercel.app",
+    repo: "https://github.com/21NX4N3Z/eco-forge",
+  },
+  {
+    id: "bp18",
+    name: "BP18 Dashboard",
+    tag: "Internal Tool",
+    year: "2026",
+    desc: "Command center for BlackPearl FSAE Frame & Body — tasks, BOM, milestones, analytics, TV mode for the workshop.",
+    stack: ["Next.js", "MongoDB", "Recharts"],
+    repo: "https://github.com/21NX4N3Z/bp18-dashboard",
+  },
+  {
+    id: "cost-web",
+    name: "FSAE Cost Web",
+    tag: "Engineering Tool",
+    year: "2026",
+    desc: "FSAE/BAJA cost entry and reporting. Auto serial generation, cost rollup, exports matching the legacy team spreadsheet exactly.",
+    stack: ["Vite", "React", "TypeScript"],
+    repo: "https://github.com/21NX4N3Z/fsae-cost-web",
+  },
+  {
+    id: "sairhas",
+    name: "SaiRhas",
+    tag: "Full-stack App",
+    year: "2026",
+    desc: "Code Line pairing system — anonymous senior/junior matching with realtime sessions.",
+    stack: ["Next.js", "PocketBase"],
+    repo: "https://github.com/21NX4N3Z/sairhas-next",
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X4N3Z — Portfolio</title>
+    <meta name="description" content="X4N3Z — KMUTT APE/TME · BlackPearl FSAE Frame & Body lead · builder of internal tools and engineering software." />
+  </head>
+  <body>
+    <header>
+      <div class="id-card">
+        <pre class="sig">┌─[ x4n3z ]───────────────────────────────┐
+│  kmutt   : APE/TME year 2               │
+│  fsae    : BlackPearl frame & body lead │
+│  mode    : shipping                     │
+└─────────────────────────────────────────┘</pre>
+        <p class="sub">
+          building engineering software & internal tools —
+          carbon accounting for SMEs, FSAE team systems, campus ops
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="projects">
+        {projects.map((p) => (
+          <article class="card" id={p.id}>
+            <div class="head">
+              <h2>{p.name}</h2>
+              <span class="tag">{p.tag}</span>
+              <span class="year">{p.year}</span>
+            </div>
+            <p>{p.desc}</p>
+            <div class="foot">
+              <ul class="stack">
+                {p.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              <div class="links">
+                {p.link && <a href={p.link}>live ↗</a>}
+                <a href={p.repo}>source ↗</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://github.com/21NX4N3Z">github.com/21NX4N3Z</a>
+      <span>·</span>
+      <a href="mailto:muazzinnimah@gmail.com">muazzinnimah@gmail.com</a>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #07030f;
+        --panel: #0d0718;
+        --line: #2a1d45;
+        --txt: #e8e2f4;
+        --dim: #8b7fa8;
+        --acc: #c084fc;
+        --acc2: #22d3ee;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--txt);
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        line-height: 1.6;
+        padding: 48px 20px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .sig { color: var(--acc); font-size: 13px; overflow-x: auto; }
+      .sub { color: var(--dim); margin-top: 16px; max-width: 60ch; font-size: 14px; }
+      .projects { margin-top: 40px; display: grid; gap: 16px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 20px;
+        transition: border-color 0.15s;
+      }
+      .card:hover { border-color: var(--acc); }
+      .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      h2 { font-size: 17px; letter-spacing: 0.5px; }
+      .tag {
+        color: var(--acc2); font-size: 11px; text-transform: uppercase;
+        letter-spacing: 1.5px; border: 1px solid var(--line); padding: 1px 8px;
+      }
+      .year { color: var(--dim); font-size: 12px; margin-left: auto; }
+      .card p { color: var(--dim); font-size: 14px; margin-top: 10px; }
+      .foot { display: flex; align-items: center; margin-top: 14px; flex-wrap: wrap; gap: 10px; }
+      .stack { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; }
+      .stack li {
+        font-size: 11px; color: var(--txt); border: 1px dashed var(--line); padding: 0 8px;
+      }
+      .links { margin-left: auto; display: flex; gap: 16px; }
+      a { color: var(--acc); text-decoration: none; font-size: 13px; }
+      a:hover { text-decoration: underline; }
+      footer {
+        margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+        display: flex; gap: 12px; align-items: center;
+      }
+      footer span { color: var(--dim); }
+      footer a { color: var(--dim); }
+      footer a:hover { color: var(--acc); }
+    </style>
+  </body>
+</html>
